@@ -1,0 +1,10 @@
+    pink: '#F06292',
+          pinkSoft: '#F8AFC4',
+          pinkDeep: '#D94F7A',
+          blush: '#FFE4EC',
+          peach: '#FFD1DC',
+          nude: '#E8A0BF',
+          gold: '#F6C177',
+          champagne: '#E8B86D',
+          cyanGlow: '#8EF0FF',
+          darkText: '#5A2A3A'

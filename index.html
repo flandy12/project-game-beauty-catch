@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stop Produk Beauty Game</title>
+
+    <script src="/game/main.css"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            font-family: sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at center,
+                    #ffe4ec 0%,
+                    #f8a1b8 40%,
+                    #f06292 70%,
+                    #d94f7a 100%);
+        }
+
+        .bg-master {
+            background: url('/game/asset/bg-2.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            width: 100%;
+            position: relative;
+            padding: clamp(20px, 4vw, 40px);
+            overflow: hidden;
+        }
+
+        /* =========================
+           BACKGROUND FX
+        ========================= */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            background:
+                repeating-linear-gradient(to bottom,
+                    rgba(255, 255, 255, 0.15) 0px,
+                    rgba(255, 255, 255, 0.05) 2px,
+                    transparent 6px,
+                    transparent 40px);
+
+            opacity: 0.4;
+
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                radial-gradient(circle,
+                    rgba(255, 255, 255, 0.8) 1px,
+                    transparent 2px),
+
+                radial-gradient(circle,
+                    rgba(255, 215, 180, 0.6) 1px,
+                    transparent 3px);
+
+            background-size: 120px 120px, 200px 200px;
+
+            animation: sparkleMove 10s linear infinite;
+
+            opacity: 0.5;
+
+            pointer-events: none;
+        }
+
+        @keyframes sparkleMove {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-200px);
+            }
+        }
+
+        /* =========================
+           GAME AREA
+        ========================= */
+
+        .bg-side-glow {
+            position: relative;
+
+            width: 100%;
+            height: 700px;
+
+            border-radius: 32px;
+
+            overflow: hidden;
+
+            margin-top: 120px;
+        }
+
+        .bg-side-glow::before,
+        .bg-side-glow::after {
+            content: "";
+
+            position: absolute;
+            top: 0;
+
+            width: 40%;
+            height: 100%;
+
+            background:
+                radial-gradient(circle at center,
+                    rgba(255, 255, 255, 0.3),
+                    transparent 70%);
+
+            filter: blur(40px);
+
+            pointer-events: none;
+        }
+
+        .bg-side-glow::before {
+            left: -10%;
+        }
+
+        .bg-side-glow::after {
+            right: -10%;
+        }
+
+        /* =========================
+           FALLING PRODUCT
+        ========================= */
+
+        #product {
+            position: absolute;
+
+            left: 50%;
+            top: 0;
+
+            z-index: 20;
+
+            transform:
+                translateX(-50%) translateY(-220px);
+
+            will-change: transform;
+        }
+
+        #product img {
+            width: 180px;
+            display: block;
+
+            filter:
+                drop-shadow(0 0 20px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 40px rgba(255, 120, 180, 0.5));
+        }
+
+        /* =========================
+           ZONE TARGET
+        ========================= */
+
+        #zone {
+            position: absolute;
+
+            left: 50%;
+            bottom: 140px;
+
+            transform: translateX(-50%);
+
+            width: 260px;
+            height: 260px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 5;
+        }
+
+        .zone-glow {
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            border-radius: 50%;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            background:
+                radial-gradient(circle,
+                    rgba(255, 255, 255, 0.45),
+                    rgba(255, 120, 180, 0.15),
+                    transparent 70%);
+
+            filter: blur(20px);
+
+            animation: zonePulse 1.5s infinite alternate;
+        }
+
+        .zone-ring {
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border-radius: 50%;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border: 6px dashed rgba(255, 255, 255, 0.9);
+
+            box-shadow:
+                0 0 25px rgba(255, 255, 255, 0.7),
+                0 0 60px rgba(255, 120, 180, 0.6);
+
+            animation: rotateRing 8s linear infinite;
+        }
+
+        #zone img {
+            width: 150px;
+
+            position: relative;
+            z-index: 10;
+
+            filter:
+                drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+
+        @keyframes rotateRing {
+
+            from {
+                transform:
+                    translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform:
+                    translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes zonePulse {
+
+            from {
+                transform:
+                    translate(-50%, -50%) scale(0.95);
+
+                opacity: 0.6;
+            }
+
+            to {
+                transform:
+                    translate(-50%, -50%) scale(1.08);
+
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        #btn {
+            height: 120px;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        #btn:hover {
+            transform: scale(1.05);
+        }
+
+        #btn:active {
+            transform: scale(0.96);
+        }
+
+        #btn-stop {
+            height: 120px;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        #btn-stop:hover {
+            transform: scale(1.05);
+        }
+
+        #btn-stop:active {
+            transform: scale(0.96);
+        }
+
+        /* =========================
+           RESULT
+        ========================= */
+        #result {
+            z-index: 100;
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #result img {
+            /* width: min(420px, 90vw); */
+
+            animation: popup .3s ease;
+        }
+
+        @keyframes popup {
+
+            from {
+                transform: scale(.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .bg-side-glow {
+                height: 520px;
+                margin-top: 80px;
+            }
+
+            #product img {
+                width: 120px;
+            }
+
+            #zone {
+                width: 180px;
+                height: 180px;
+
+                bottom: 100px;
+            }
+
+            .zone-glow {
+                width: 180px;
+                height: 180px;
+            }
+
+            .zone-ring {
+                width: 150px;
+                height: 150px;
+            }
+
+            #zone img {
+                width: 100px;
+            }
+
+            #btn {
+                height: 90px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .bg-side-glow {
+                height: 420px;
+            }
+
+            #product img {
+                width: 90px;
+            }
+
+            #zone {
+                width: 150px;
+                height: 150px;
+
+                bottom: 70px;
+            }
+
+            .zone-glow {
+                width: 150px;
+                height: 150px;
+            }
+
+            .zone-ring {
+                width: 120px;
+                height: 120px;
+            }
+
+            #zone img {
+                width: 75px;
+            }
+
+            #btn {
+                height: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="w-[950px] relative bg-master px-[100px] py-[100px]">
+
+        <!-- HEADER -->
+        <div class="flex justify-between mb-4">
+
+            <div class="relative">
+                <img src="/game/asset/WAKTU.png" class="h-20 inline-block">
+
+                <span id="time" class="text-[#f7357d] font-bold text-2xl ml-2 absolute top-[30px] left-[65px]">
+
+                    00:30
+
+                </span>
+            </div>
+
+        </div>
+
+        <!-- GAME AREA -->
+        <div class="relative rounded-3xl overflow-hidden bg-side-glow">
+
+            <!-- FALLING PRODUCT -->
+            <div id="product" class="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
+
+                <img src="/game/asset/serum.png">
+
+            </div>
+
+            <!-- ZONE -->
+            <div id="zone">
+
+                <div class="zone-glow"></div>
+
+                <div class="zone-ring"></div>
+
+                <img src="/game/asset/serum.png">
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="flex justify-center mt-6">
+
+            <img src="/game/asset/start-btn.png" id="btn">
+
+        </div>
+
+        <!-- RESULT -->
+        <div id="result" class="">
+            <div id="berhasil" class="relative hidden">
+                <img src='/game/asset/success-wrapping.png' class='mx-auto mb-4' />
+                <img src='/game/asset/lanjutkan.png'
+                    class='mx-auto w-[230px] absolute bottom-12 left-20 cursor-pointer' id="lanjutkan"  />
+            </div>
+            <div id="gagal" class="relative hidden">
+                <img src='/game/asset/try-again-wrapping.png' class='mx-auto mb-4' />
+                <img src='/game/asset/try-again.png'
+                    class='mx-auto w-[230px] absolute bottom-12 left-20 cursor-pointer z-100' id="try-again" />
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let isRunning = false
+
+        let positionY = -220
+        let velocity = 0
+
+        let gravity = 0.2
+        let maxVelocity = 12
+
+        let animationId = null
+
+        const product = document.getElementById('product')
+        const btn = document.getElementById('btn')
+        const result = document.getElementById('result')
+        const btnStop = document.getElementById('btn-stop')
+
+        const gameArea =
+            document.querySelector('.bg-side-glow')
+
+        const target =
+            document.getElementById('zone')
+
+        const tryAgainBtn = document.getElementById('try-again')
+
+        const continueBtn = document.getElementById('lanjutkan')
+
+        /* =========================
+TIMER
+========================= */
+
+        const timeElement =
+            document.getElementById('time')
+
+        let timeLeft = 30
+        let timerInterval = null
+
+        function updateTimerDisplay() {
+
+            const seconds =
+                String(timeLeft).padStart(2, '0')
+
+            timeElement.innerText =
+                `00:${seconds}`
+        }
+
+        function startTimer() {
+
+            clearInterval(timerInterval)
+
+            timeLeft = 30
+
+            updateTimerDisplay()
+
+            timerInterval = setInterval(() => {
+
+                timeLeft--
+
+                updateTimerDisplay()
+
+                /* WAKTU HABIS */
+                if (timeLeft <= 0) {
+
+                    clearInterval(timerInterval)
+
+                    isRunning = false
+
+                    cancelAnimationFrame(animationId)
+
+                    result.innerText =
+                        '⏰ TIME UP!'
+                }
+
+            }, 1000)
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval)
+        }
+
+        /* =========================
+           RESET
+        ========================= */
+
+        function resetProduct() {
+
+            positionY = -220
+            velocity = 0
+
+            updatePosition()
+        }
+
+        /* =========================
+           UPDATE POSITION
+        ========================= */
+
+        function updatePosition() {
+
+            product.style.transform =
+                `translateX(-50%) translateY(${positionY}px)`
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        function animate() {
+
+            if (!isRunning) return
+
+            const areaHeight =
+                gameArea.clientHeight
+
+            const productHeight =
+                product.clientHeight
+
+            /* PHYSICS */
+            velocity += gravity
+
+            if (velocity > maxVelocity) {
+                velocity = maxVelocity
+            }
+
+            positionY += velocity
+
+            /* RESET KE ATAS JIKA LEWAT BAWAH */
+            if (positionY > areaHeight + 100) {
+
+                positionY = -250
+                velocity = 0
+            }
+
+            updatePosition()
+
+            animationId =
+                requestAnimationFrame(animate)
+        }
+
+        /* =========================
+           CHECK HIT
+        ========================= */
+
+        function checkHit() {
+
+            const p =
+                product.getBoundingClientRect()
+
+            const z =
+                target.getBoundingClientRect()
+
+            const pCenter =
+                p.top + p.height / 2
+
+            const zCenter =
+                z.top + z.height / 2
+
+            const diff =
+                Math.abs(pCenter - zCenter)
+
+            if (diff < 30) return 'PERFECT'
+
+            if (diff < 90) return 'GOOD'
+
+            return 'MISS'
+        }
+
+        /* =========================
+           BUTTON ACTION
+        ========================= */
+
+        btn.onclick = () => {
+
+            /* START */
+            if (!isRunning) {
+
+                btn.setAttribute('src', '/game/asset/stop-btn.png');
+
+                resetProduct()
+
+                gravity =
+                    0.25 + Math.random() * 0.15
+
+                maxVelocity =
+                    10 + Math.random() * 4
+
+                isRunning = true
+
+                startTimer()
+
+                animate()
+            }
+
+            /* STOP */
+            else {
+
+                isRunning = false
+                btn.setAttribute('src', '/game/asset/start-btn.png');
+
+                cancelAnimationFrame(animationId)
+
+                stopTimer()
+
+                const res = checkHit()
+
+                if (res === 'PERFECT' || res === 'GOOD') {
+
+                    showResult('success')
+
+                }
+                else {
+
+                    showResult('fail')
+                }
+            }
+        }
+
+        /* =========================
+   RESULT MODAL
+========================= */
+
+        const resultModal = document.getElementById('result')
+
+        function showResult(type) {
+
+            btn.classList.add('hidden');
+            product.classList.add('hidden');
+
+
+            /* SUCCESS */
+            if (type === 'success') {
+                document.getElementById('berhasil').classList.remove('hidden');
+            }
+
+            /* FAIL */
+            else {
+                document.getElementById('gagal').classList.remove('hidden');
+            }
+        }
+
+
+        tryAgainBtn.addEventListener('click', function () {
+
+            stopTimer();
+            timeElement.innerText =
+                `00:${timeLeft = 30}`;
+
+            document.getElementById('gagal').classList.add('hidden');
+            btn.classList.remove('hidden');
+            product.classList.remove('hidden');
+            gagal.classList.add('hidden');
+
+            resetProduct();
+        });
+
+        continueBtn.addEventListener('click', function () {
+
+            stopTimer();
+            timeElement.innerText =
+                `00:${timeLeft = 30}`;
+
+            document.getElementById('berhasil').classList.add('hidden');
+            btn.classList.remove('hidden');
+            product.classList.remove('hidden');
+            gagal.classList.add('hidden');
+
+            resetProduct();
+        });
+    </script>
+
+</body>
+
+</html>
