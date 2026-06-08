@@ -1,0 +1,67 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /game/admin/
+
+# ==========================
+# ROOT ADMIN
+# ==========================
+
+RewriteRule ^$ dashboard [R=302,L]
+
+# ==========================
+# DASHBOARD
+# ==========================
+
+RewriteRule ^dashboard/?$ dashboard/index.php [L,QSA]
+
+# ==========================
+# PRODUK
+# ==========================
+
+RewriteRule ^produk/?$ produk/index.php [L,QSA]
+RewriteRule ^produk/create/?$ produk/create.php [L,QSA]
+RewriteRule ^produk/edit/([0-9]+)/?$ produk/edit.php?id=$1 [L,QSA]
+RewriteRule ^produk/delete/([0-9]+)/?$ produk/delete.php?id=$1 [L,QSA]
+
+# ==========================
+# KESULITAN
+# ==========================
+
+RewriteRule ^kesulitan/?$ kesulitan/index.php [L,QSA]
+RewriteRule ^kesulitan/create/?$ kesulitan/create.php [L,QSA]
+RewriteRule ^kesulitan/edit/([0-9]+)/?$ kesulitan/edit.php?id=$1 [L,QSA]
+
+# ==========================
+# ANTRIAN
+# ==========================
+
+RewriteRule ^antrian/?$ antrian/index.php [L,QSA]
+RewriteRule ^antrian/create/?$ antrian/create.php [L,QSA]
+
+# ==========================
+# LAPORAN
+# ==========================
+
+RewriteRule ^laporan/?$ laporan/index.php [L,QSA]
+
+# ==========================
+# PENGATURAN
+# ==========================
+
+RewriteRule ^pengaturan/?$ pengaturan/index.php [L,QSA]
+
+# ==========================
+# API
+# ==========================
+
+RewriteRule ^api/get-product/?$ api/get-product.php [L,QSA]
+RewriteRule ^api/reduce-stock/?$ api/reduce-stock.php [L,QSA]
+
+# ==========================
+# JIKA FILE/FOLDER ADA
+# ==========================
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
